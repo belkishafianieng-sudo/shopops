@@ -11,5 +11,5 @@ output "ecr_registry" {
 }
 
 output "incidents_bucket" {
-  value = aws_s3_bucket.incidents.bucket
+  value = data.aws_s3_bucket.incidents.bucket
 }

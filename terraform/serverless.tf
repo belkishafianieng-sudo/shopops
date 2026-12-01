@@ -1,6 +1,5 @@
-resource "aws_s3_bucket" "incidents" {
-  bucket        = "shopops-incidents-${data.aws_caller_identity.me.account_id}"
-  force_destroy = true
+data "aws_s3_bucket" "incidents" {
+  bucket = "shopops-incidents-${data.aws_caller_identity.me.account_id}"
 }
 
 data "archive_file" "lambda_zip" {
@@ -21,7 +20,7 @@ resource "aws_lambda_function" "incident" {
   environment {
     variables = {
       TABLE_NAME  = aws_dynamodb_table.incidents.name
-      BUCKET_NAME = aws_s3_bucket.incidents.bucket
+      BUCKET_NAME = data.aws_s3_bucket.incidents.bucket
     }
   }
 }
