@@ -40,3 +40,13 @@ screenshots
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+# ShopOps
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+terraform/*.zip
+scripts/budget.json
+scripts/notifications.json
+.aws/
+credentials

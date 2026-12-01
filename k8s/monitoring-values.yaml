@@ -1,0 +1,24 @@
+alertmanager:
+  enabled: false
+
+grafana:
+  persistence:
+    enabled: true
+    type: pvc
+    storageClassName: gp3
+    size: 2Gi
+
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    resources:
+      requests:
+        memory: 400Mi
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 5Gi
