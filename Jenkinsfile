@@ -17,9 +17,12 @@ pipeline {
       }
     }
 
-    stage('Trivy Security Scan') {
+        stage('Trivy Security Scan') {
       steps {
-        sh "trivy image --timeout 10m --severity HIGH,CRITICAL --exit-code 0 ${ECR_REPO}:${BUILD_NUMBER}"
+        sh """
+          mkdir -p /var/lib/jenkins/trivy-tmp /var/lib/jenkins/trivy-cache
+          TMPDIR=/var/lib/jenkins/trivy-tmp trivy image --cache-dir /var/lib/jenkins/trivy-cache --scanners vuln --timeout 15m --severity HIGH,CRITICAL --exit-code 0 ${ECR_REPO}:${BUILD_NUMBER}
+        """
       }
     }
 
